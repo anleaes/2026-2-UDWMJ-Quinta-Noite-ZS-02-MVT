@@ -1,8 +1,10 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .forms import ClienteForm
 from .models import Cliente
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
+@login_required(login_url='/contas/login/')
 def add_cliente(request):
     template_name = 'cliente/add_cliente.html'
     context = {}
@@ -25,6 +27,7 @@ def list_cliente(request):
     }
     return render(request, template_name, context)
 
+@login_required(login_url='/contas/login/')
 def edit_cliente(request, id_cliente):
     template_name = 'cliente/add_cliente.html'
     context ={}
@@ -38,6 +41,7 @@ def edit_cliente(request, id_cliente):
     context['form'] = form
     return render(request, template_name, context)
 
+@login_required(login_url='/contas/login/')
 def delete_cliente(request, id_cliente):
     cliente = Cliente.objects.get(id=id_cliente)
     cliente.delete()

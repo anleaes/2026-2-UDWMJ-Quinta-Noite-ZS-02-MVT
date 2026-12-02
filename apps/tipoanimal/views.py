@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import TipoAnimalForm
@@ -13,6 +14,7 @@ def list_tipoanimal(request):
     )
 
 
+@login_required(login_url='/contas/login/')
 def add_tipoanimal(request):
     if request.method == 'POST':
         form = TipoAnimalForm(request.POST)
@@ -25,6 +27,7 @@ def add_tipoanimal(request):
     return render(request, 'tipoanimal/form_tipoanimal.html', {'form': form})
 
 
+@login_required(login_url='/contas/login/')
 def edit_tipoanimal(request, id_tipoanimal):
     tipoanimal = get_object_or_404(TipoAnimal, pk=id_tipoanimal)
     if request.method == 'POST':
@@ -38,6 +41,7 @@ def edit_tipoanimal(request, id_tipoanimal):
     return render(request, 'tipoanimal/form_tipoanimal.html', {'form': form})
 
 
+@login_required(login_url='/contas/login/')
 def delete_tipoanimal(request, id_tipoanimal):
     tipoanimal = get_object_or_404(TipoAnimal, pk=id_tipoanimal)
     tipoanimal.delete()

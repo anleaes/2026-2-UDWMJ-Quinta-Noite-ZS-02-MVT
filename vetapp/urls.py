@@ -33,6 +33,7 @@ urlpatterns = [
     path('animal/', include('animal.urls', namespace='animal')),
     path('atendimentoexame/',include('atendimentoexame.urls', namespace='atendimentoexame'),),
     path('tipoexame/', include('tipoexame.urls', namespace='tipoexame')),
+    path('contas/', include('accounts.urls', namespace='accounts')),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

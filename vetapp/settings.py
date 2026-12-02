@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'animal.apps.AnimalConfig',
     'tipoexame.apps.TipoexameConfig',
     'atendimentoexame.apps.AtendimentoexameConfig',
+    'accounts.apps.AccountsConfig',
 ]
 
 MIDDLEWARE = [

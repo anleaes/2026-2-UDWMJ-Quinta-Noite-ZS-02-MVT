@@ -1,8 +1,10 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, get_object_or_404, redirect
 from .forms import EspecialidadeForm
 from .models import Especialidade
 
 # Create your views here.
+@login_required(login_url='/contas/login/')
 def add_especialidade(request):
     template_name = 'especialidade/add_especialidade.html'
     context = {}
@@ -25,6 +27,7 @@ def list_especialidade(request):
     }
     return render(request, template_name, context)
 
+@login_required(login_url='/contas/login/')
 def edit_especialidade(request, id_especialidade):
     template_name = 'especialidade/add_especialidade.html'
     context ={}
@@ -38,6 +41,7 @@ def edit_especialidade(request, id_especialidade):
     context['form'] = form
     return render(request, template_name, context)
 
+@login_required(login_url='/contas/login/')
 def delete_especialidade(request, id_especialidade):
     especialidade = Especialidade.objects.get(id=id_especialidade)
     especialidade.delete()
