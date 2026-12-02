@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import AtendimentoForm
@@ -17,6 +18,7 @@ def list_atendimento(request):
     )
 
 
+@login_required(login_url='/contas/login/')
 def add_atendimento(request):
     if request.method == 'POST':
         form = AtendimentoForm(request.POST)
@@ -33,6 +35,7 @@ def add_atendimento(request):
     )
 
 
+@login_required(login_url='/contas/login/')
 def edit_atendimento(request, id_atendimento):
     atendimento = get_object_or_404(Atendimento, pk=id_atendimento)
     if request.method == 'POST':
@@ -50,6 +53,7 @@ def edit_atendimento(request, id_atendimento):
     )
 
 
+@login_required(login_url='/contas/login/')
 def delete_atendimento(request, id_atendimento):
     atendimento = get_object_or_404(Atendimento, pk=id_atendimento)
     atendimento.delete()

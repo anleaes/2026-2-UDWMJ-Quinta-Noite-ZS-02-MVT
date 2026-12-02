@@ -10,6 +10,18 @@
     <title>{% block title %}Vetapp{% endblock title %}</title>
 </head>
 <body>
+
+    <div class="account-status">
+        {% if user.is_authenticated %}
+            Você está logado como: {{ user.get_full_name|default:user.username }}
+            <a href="{% url 'accounts:user_change_information' user.username %}" role="button">Conta</a>
+            <a href="{% url 'accounts:user_change_password' %}" role="button">Trocar senha</a>
+            <a href="{% url 'accounts:user_logout' %}" role="button">Sair</a>
+        {% else %}
+            Sem login
+            <a href="{% url 'accounts:user_login' %}" role="button">Fazer login</a>
+        {% endif %}
+    </div>
     <header class="site-header">
         <a class="brand-link" href="{% url 'core:home' %}">
             <img class="brand-logo" src="{% static 'img/img.png' %}" alt="Vetapp - início" width="200" height="60">
@@ -33,7 +45,6 @@
         {% block body %}
         {% endblock body %}
     </main>
-    
     <script src="{% static 'js/arquivo_com_javascript.js' %}"></script>
 </body>
 </html>

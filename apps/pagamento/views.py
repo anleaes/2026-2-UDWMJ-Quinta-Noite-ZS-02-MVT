@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import PagamentoForm
@@ -16,6 +17,7 @@ def list_pagamento(request):
     )
 
 
+@login_required(login_url='/contas/login/')
 def add_pagamento(request):
     if request.method == 'POST':
         form = PagamentoForm(request.POST)
@@ -28,6 +30,7 @@ def add_pagamento(request):
     return render(request, 'pagamento/form_pagamento.html', {'form': form})
 
 
+@login_required(login_url='/contas/login/')
 def edit_pagamento(request, id_pagamento):
     pagamento = get_object_or_404(Pagamento, pk=id_pagamento)
 
@@ -46,6 +49,7 @@ def edit_pagamento(request, id_pagamento):
     )
 
 
+@login_required(login_url='/contas/login/')
 def delete_pagamento(request, id_pagamento):
     pagamento = get_object_or_404(Pagamento, pk=id_pagamento)
 

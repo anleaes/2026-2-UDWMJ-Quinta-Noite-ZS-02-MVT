@@ -1,8 +1,10 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, get_object_or_404, redirect
 from .forms import VeterinarioForm
 from .models import Veterinario, Especialidade
 
 # Create your views here.
+@login_required(login_url='/contas/login/')
 def add_veterinario(request):
     template_name = 'veterinario/add_veterinario.html'
     context = {}
@@ -25,6 +27,7 @@ def list_veterinario(request):
     }
     return render(request, template_name, context)
 
+@login_required(login_url='/contas/login/')
 def edit_veterinario(request, id_veterinario):
     template_name = 'veterinario/add_veterinario.html'
     context ={}
@@ -38,6 +41,7 @@ def edit_veterinario(request, id_veterinario):
     context['form'] = form
     return render(request, template_name, context)
 
+@login_required(login_url='/contas/login/')
 def delete_veterinario(request, id_veterinario):
     veterinario = Veterinario.objects.get(id=id_veterinario)
     veterinario.delete()

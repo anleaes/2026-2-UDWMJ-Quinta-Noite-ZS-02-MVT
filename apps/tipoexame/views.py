@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import TipoExameForm
@@ -13,6 +14,7 @@ def list_tipoexame(request):
     )
 
 
+@login_required(login_url='/contas/login/')
 def add_tipoexame(request):
     if request.method == 'POST':
         form = TipoExameForm(request.POST)
@@ -25,6 +27,7 @@ def add_tipoexame(request):
     return render(request, 'tipoexame/form_tipoexame.html', {'form': form})
 
 
+@login_required(login_url='/contas/login/')
 def edit_tipoexame(request, id_tipoexame):
     tipoexame = get_object_or_404(TipoExame, pk=id_tipoexame)
 
@@ -39,6 +42,7 @@ def edit_tipoexame(request, id_tipoexame):
     return render(request, 'tipoexame/form_tipoexame.html', {'form': form})
 
 
+@login_required(login_url='/contas/login/')
 def delete_tipoexame(request, id_tipoexame):
     tipoexame = get_object_or_404(TipoExame, pk=id_tipoexame)
     tipoexame.delete()

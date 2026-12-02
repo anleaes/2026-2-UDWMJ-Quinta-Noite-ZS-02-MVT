@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import ProntuarioForm
@@ -16,6 +17,7 @@ def list_prontuario(request):
     )
 
 
+@login_required(login_url='/contas/login/')
 def add_prontuario(request):
     if request.method == 'POST':
         form = ProntuarioForm(request.POST, request.FILES)
@@ -28,6 +30,7 @@ def add_prontuario(request):
     return render(request, 'prontuario/form_prontuario.html', {'form': form})
 
 
+@login_required(login_url='/contas/login/')
 def edit_prontuario(request, id_prontuario):
     prontuario = get_object_or_404(Prontuario, pk=id_prontuario)
 
@@ -50,6 +53,7 @@ def edit_prontuario(request, id_prontuario):
     )
 
 
+@login_required(login_url='/contas/login/')
 def delete_prontuario(request, id_prontuario):
     prontuario = get_object_or_404(Prontuario, pk=id_prontuario)
 

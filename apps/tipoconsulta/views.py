@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.db.models import ProtectedError
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -15,6 +16,7 @@ def list_tipo_consulta(request):
     )
 
 
+@login_required(login_url='/contas/login/')
 def add_tipo_consulta(request):
     if request.method == 'POST':
         form = TipoConsultaForm(request.POST)
@@ -27,6 +29,7 @@ def add_tipo_consulta(request):
     return render(request, 'tipoconsulta/form_tipo_consulta.html', {'form': form})
 
 
+@login_required(login_url='/contas/login/')
 def edit_tipo_consulta(request, id_tipo_consulta):
     tipo_consulta = get_object_or_404(TipoConsulta, pk=id_tipo_consulta)
 
@@ -45,6 +48,7 @@ def edit_tipo_consulta(request, id_tipo_consulta):
     )
 
 
+@login_required(login_url='/contas/login/')
 def delete_tipo_consulta(request, id_tipo_consulta):
     tipo_consulta = get_object_or_404(TipoConsulta, pk=id_tipo_consulta)
 
